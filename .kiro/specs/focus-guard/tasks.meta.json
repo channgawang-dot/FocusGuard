@@ -1,0 +1,487 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create .NET 8 WinForms solution and project structure": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178210449
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178255011
+      }
+    ],
+    "1.2 Set up dependency injection container": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178210624
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178255465
+      }
+    ],
+    "1.3 Create base models and enums": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178210766
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178255869
+      }
+    ],
+    "2.1 Implement SQLite database initialization": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178210869
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178274419
+      }
+    ],
+    "2.2 Implement generic query and execute methods": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178210988
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178274919
+      }
+    ],
+    "2.3 Write unit tests for Data Persistence Layer": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211134
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178324050
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798184171544
+      }
+    ],
+    "3.1 Implement ITaskManager interface and TaskManager class": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211266
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178275497
+      }
+    ],
+    "3.2 Implement progress recording functionality": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211385
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178275997
+      }
+    ],
+    "3.3 Implement daily progress reset": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211522
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178276423
+      }
+    ],
+    "3.4 Write unit tests for Task Manager": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211691
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798184233162
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798185026205
+      }
+    ],
+    "4.1 Implement ITimingEngine interface and TimingEngine class": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211807
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178277078
+      }
+    ],
+    "4.2 Implement drift correction algorithm": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178211929
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178277774
+      }
+    ],
+    "4.3 Implement power state transition handling": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212045
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178278374
+      }
+    ],
+    "4.4 Write unit tests for Timing Engine": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212174
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798185052986
+      },
+      {
+        "executionId": "0a2087aa-5b16-460a-bd49-8d228f63fb99",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798186380637
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798204504010
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798204505146
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798204528713
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798205129018
+      }
+    ],
+    "5.1 Create VerificationModalForm WinForms form": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212289
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178278737
+      }
+    ],
+    "5.2 Implement dismissal resistance": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212433
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178279542
+      }
+    ],
+    "5.3 Implement fullscreen game overlay behavior": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212646
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178279889
+      }
+    ],
+    "5.4 Implement IOverlayManager and OverlayManager class": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212830
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178280585
+      }
+    ],
+    "5.5 Write tests for Overlay Manager": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178212950
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798205139081
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206176701
+      }
+    ],
+    "6.1 Implement IStartupManager interface and StartupManager class": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213092
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178280928
+      }
+    ],
+    "6.2 Implement component initialization sequence": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213273
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178281657
+      }
+    ],
+    "6.3 Write unit tests for Startup Manager": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213397
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206185583
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206924085
+      }
+    ],
+    "7.1 Create Program.cs with Main entry point": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213545
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178282046
+      }
+    ],
+    "7.2 Create system tray icon and context menu": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213677
+      },
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178282664
+      }
+    ],
+    "7.3 Implement configuration management": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213835
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206188360
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206927444
+      }
+    ],
+    "8.1 Write integration tests": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178213969
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206945410
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207236500
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207570394
+      }
+    ],
+    "8.2 Write performance tests": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178214100
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206950504
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207241955
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207570714
+      }
+    ],
+    "8.3 Perform manual testing checklist": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178214220
+      },
+      {
+        "executionId": "d92fba98-079a-4581-a460-fc00f8e2a706",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798206953770
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207252586
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207667741
+      }
+    ],
+    "9.1 Create application installer": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178214345
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207683832
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798208541516
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798208620629
+      }
+    ],
+    "9.2 Configure installer for auto-start registration": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178214466
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207689516
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798208691286
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798208743497
+      }
+    ],
+    "9.3 Create release build configuration": [
+      {
+        "executionId": "9d97034f-9288-4a48-94b0-c334bde6ebd9",
+        "chatSessionId": "sess_3691bac4-e31f-4bfa-9073-34a8c5d7b897",
+        "timestamp": 1798178214588
+      },
+      {
+        "executionId": "4ea61f5a-f41f-46cd-80e3-e11250a2fcc5",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207695542
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798207833881
+      },
+      {
+        "executionId": "a53affa0-3e08-4ba6-9e16-f47ae3d03a3e",
+        "chatSessionId": "sess_b7e71b6f-92b7-473f-b295-60916eac9456",
+        "timestamp": 1798208530637
+      }
+    ]
+  }
+}

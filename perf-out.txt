@@ -1,0 +1,41 @@
+  FocusGuard -> C:\Coding\Focusinginterupter\src\FocusGuard\bin\Debug\net8.0-windows\FocusGuard.dll
+  FocusGuard.Tests -> C:\Coding\Focusinginterupter\src\FocusGuard.Tests\bin\Debug\net8.0-windows\FocusGuard.Tests.dll
+Test run for C:\Coding\Focusinginterupter\src\FocusGuard.Tests\bin\Debug\net8.0-windows\FocusGuard.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+C:\Coding\Focusinginterupter\src\FocusGuard.Tests\bin\Debug\net8.0-windows\FocusGuard.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.30]   Discovering: FocusGuard.Tests
+[xUnit.net 00:00:00.59]   Discovered:  FocusGuard.Tests
+[xUnit.net 00:00:00.60]   Starting:    FocusGuard.Tests
+  Passed FocusGuard.Tests.Performance.PerformanceTests.TimingEngine_IdleCpu_StaysBelowOnePercent_NoBusyWait [4 s]
+  Standard Output Messages:
+ Idle CPU samples (% of one core): 33.912, 0.000, 0.000, 0.000
+ Idle CPU median 0.000% of one core (requirement 2.4 target < 1%). Max sample 33.912%.
+
+
+  Passed FocusGuard.Tests.Performance.PerformanceTests.DatabaseOperations_CompleteUnder50ms [204 ms]
+  Standard Output Messages:
+ SQLite timings: insert=0.492ms, query=2.850ms, update=1.438ms (budget 50ms)
+
+
+[xUnit.net 00:00:08.50]   Finished:    FocusGuard.Tests
+  Passed FocusGuard.Tests.Performance.PerformanceTests.Property1_TimingJitter_StaysUnder100ms_OverOneHourRequirement [3 s]
+  Standard Output Messages:
+ Tick 1: |actual-expected|=1.803ms, scheduledNext=999ms
+ Tick 1 drift-correction schedule deviation 0.803ms
+ Tick 2: |actual-expected|=5.667ms, scheduledNext=997ms
+ Tick 2 drift-correction schedule deviation 2.667ms
+ Tick 3: |actual-expected|=8.278ms, scheduledNext=998ms
+ Tick 3 drift-correction schedule deviation 6.278ms
+ One-hour cadence drift -90ms -> schedule deviation 0.000ms (scheduled 3600090ms)
+ One-hour cadence drift -15ms -> schedule deviation 0.000ms (scheduled 3600015ms)
+ One-hour cadence drift 0ms -> schedule deviation 0.000ms (scheduled 3600000ms)
+ One-hour cadence drift 15ms -> schedule deviation 0.000ms (scheduled 3599985ms)
+ One-hour cadence drift 90ms -> schedule deviation 0.000ms (scheduled 3599910ms)
+
+
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 9.3015 Seconds
