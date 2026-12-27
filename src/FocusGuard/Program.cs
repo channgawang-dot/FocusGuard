@@ -15,6 +15,8 @@ internal static class Program
 {
     private static IServiceProvider? _serviceProvider;
     private static NotifyIcon? _notifyIcon;
+    private static MainForm? _mainForm;
+    private static ApplicationContext? _appContext;
 
     [STAThread]
     static void Main()
@@ -37,6 +39,9 @@ internal static class Program
 
         try
         {
+            // Ensure we have a synchronization context for UI operations
+            WindowsFormsSynchronizationContext.AutoInstall = true;
+            
             // Configure dependency injection
             var services = new ServiceCollection();
             ConfigureServices(services);
@@ -55,8 +60,12 @@ internal static class Program
                 startupManager.RegisterStartupAsync().Wait();
             }
 
+            // Use ApplicationContext to run without a visible main form
+            // This ensures we have a proper synchronization context
+            _appContext = new ApplicationContext();
+            
             // Run the application (hidden, with system tray icon)
-            Application.Run();
+            Application.Run(_appContext);
         }
         catch (Exception ex)
         {
@@ -124,18 +133,37 @@ internal static class Program
 
     private static void ShowTaskWindow()
     {
-        Log.Information("Showing task window from system tray");
-        // TODO: Implement task management window
-        MessageBox.Show("Task management window coming soon!", "FocusGuard", 
-            MessageBoxButtons.OK, MessageBoxIcon.Information);
+        Log.Information("Showing main window from system tray");
+        
+        if (_mainForm == null || _mainForm.IsDisposed)
+        {
+            var taskManager = _serviceProvider!.GetRequiredService<ITaskManager>();
+            var configManager = _serviceProvider.GetRequiredService<IConfigurationManager>();
+            var timingEngine = _serviceProvider.GetRequiredService<ITimingEngine>();
+            var overlayManager = _serviceProvider.GetRequiredService<IOverlayManager>();
+            _mainForm = new MainForm(taskManager, configManager, timingEngine, overlayManager);
+        }
+        
+        _mainForm.Show();
+        _mainForm.Activate();
     }
 
     private static void ShowSettingsWindow()
     {
-        Log.Information("Showing settings window from system tray");
-        // TODO: Implement settings window
-        MessageBox.Show("Settings window coming soon!", "FocusGuard", 
-            MessageBoxButtons.OK, MessageBoxIcon.Information);
+        Log.Information("Showing settings from system tray");
+        ShowTaskWindow();
+        
+        // Switch to Settings tab
+        if (_mainForm != null && !_mainForm.IsDisposed)
+        {
+            var mainFormType = _mainForm.GetType();
+            var tabControlField = mainFormType.GetField("_tabControl", 
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            if (tabControlField?.GetValue(_mainForm) is TabControl tabControl)
+            {
+                tabControl.SelectedIndex = 1; // Settings tab
+            }
+        }
     }
 
     private static void ExitApplication()

@@ -23,11 +23,16 @@ public partial class VerificationModalForm : Form
     private const int WmClose = 0x0010;
     private const int WmSysCommand = 0x0112;
     private const int ScClose = 0xF060;
+    private const int CountdownSeconds = 5;
 
     private List<TaskItem> _tasks = new();
-    private Dictionary<int, ComboBox> _statusComboBoxes = new();
+    private Dictionary<int, TrackBar> _progressTrackBars = new();
+    private Dictionary<int, Label> _progressLabels = new();
     private Dictionary<int, TextBox> _notesTextBoxes = new();
     private Button _submitBtn = null!;
+    private Label _countdownLabel = null!;
+    private System.Windows.Forms.Timer? _countdownTimer;
+    private int _countdownRemaining;
     private bool _canDismiss;
     private bool _allowClose;
     private bool _intentionalHide;
@@ -104,12 +109,24 @@ public partial class VerificationModalForm : Form
             Padding = new Padding(10)
         };
 
+        // Countdown label
+        _countdownLabel = new Label
+        {
+            Text = $"Please wait {CountdownSeconds} seconds...",
+            Font = new Font("Segoe UI", 10),
+            ForeColor = Color.Gray,
+            AutoSize = false,
+            Dock = DockStyle.Bottom,
+            Height = 25,
+            TextAlign = ContentAlignment.MiddleCenter
+        };
+
         // Submit button
         _submitBtn = new Button
         {
             Text = "Continue",
             Font = new Font("Segoe UI", 14, FontStyle.Bold),
-            BackColor = Color.FromArgb(0, 122, 204),
+            BackColor = Color.Gray,
             ForeColor = Color.White,
             FlatStyle = FlatStyle.Flat,
             Size = new Size(200, 50),
@@ -130,6 +147,7 @@ public partial class VerificationModalForm : Form
 
         // Add controls to main panel
         mainPanel.Controls.Add(buttonPanel);
+        mainPanel.Controls.Add(_countdownLabel);
         mainPanel.Controls.Add(tasksPanel);
         mainPanel.Controls.Add(subtitleLabel);
         mainPanel.Controls.Add(titleLabel);
@@ -167,24 +185,37 @@ public partial class VerificationModalForm : Form
     public void SetTasks(List<TaskItem> tasks)
     {
         _tasks = tasks;
-        _statusComboBoxes.Clear();
+        _progressTrackBars.Clear();
+        _progressLabels.Clear();
         _notesTextBoxes.Clear();
         _canDismiss = false;
 
-        // Clear existing task controls
+        // Clear existing task controls - must be done on UI thread
+        if (_tasksPanel.InvokeRequired)
+        {
+            _tasksPanel.Invoke(() => PopulateTasksPanel());
+        }
+        else
+        {
+            PopulateTasksPanel();
+        }
+
+        UpdateSubmitButtonState();
+        Log.Debug("Set {Count} tasks in verification modal", tasks.Count);
+    }
+
+    private void PopulateTasksPanel()
+    {
         _tasksPanel.Controls.Clear();
 
         var yPos = 10;
 
-        foreach (var task in tasks)
+        foreach (var task in _tasks)
         {
             var taskPanel = CreateTaskPanel(task, yPos);
             _tasksPanel.Controls.Add(taskPanel);
             yPos += 90;
         }
-
-        UpdateSubmitButtonState();
-        Log.Debug("Set {Count} tasks in verification modal", tasks.Count);
     }
 
     private Panel CreateTaskPanel(TaskItem task, int yPos)
@@ -192,7 +223,7 @@ public partial class VerificationModalForm : Form
         var panel = new Panel
         {
             Location = new Point(10, yPos),
-            Size = new Size(_tasksPanel.Width - 40, 80),
+            Size = new Size(_tasksPanel.Width - 40, 100),
             BackColor = Color.FromArgb(50, 50, 52),
             Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
         };
@@ -213,32 +244,53 @@ public partial class VerificationModalForm : Form
             Text = $"[{task.Priority}]",
             Font = new Font("Segoe UI", 10),
             ForeColor = GetPriorityColor(task.Priority),
-            Location = new Point(10, 30),
+            Location = new Point(10, 28),
             AutoSize = true
         };
 
-        // Status dropdown
-        var statusCombo = new ComboBox
+        // Progress label
+        var progressLabel = new Label
         {
-            DropDownStyle = ComboBoxStyle.DropDownList,
-            Location = new Point(150, 25),
-            Size = new Size(150, 30),
-            BackColor = Color.FromArgb(63, 63, 70),
-            ForeColor = Color.White,
-            FlatStyle = FlatStyle.Flat,
+            Text = "Progress: 0%",
+            Font = new Font("Segoe UI", 10, FontStyle.Bold),
+            ForeColor = Color.LightGreen,
+            Location = new Point(150, 5),
+            AutoSize = true
+        };
+        _progressLabels[task.Id] = progressLabel;
+
+        // Progress trackbar (slider)
+        var trackBar = new TrackBar
+        {
+            Location = new Point(150, 28),
+            Size = new Size(300, 45),
+            Minimum = 0,
+            Maximum = 100,
+            Value = 0,
+            TickFrequency = 10,
+            SmallChange = 5,
+            LargeChange = 10,
             Tag = task.Id
         };
-        statusCombo.Items.AddRange(new object[] { "Not Started", "In Progress", "Completed" });
-        statusCombo.SelectedIndex = (int)task.CurrentStatus;
-        statusCombo.SelectedIndexChanged += (s, e) => UpdateSubmitButtonState();
-
-        _statusComboBoxes[task.Id] = statusCombo;
+        trackBar.Scroll += (s, e) =>
+        {
+            var tb = (TrackBar)s!;
+            var taskId = (int)tb.Tag!;
+            if (_progressLabels.TryGetValue(taskId, out var lbl))
+            {
+                lbl.Text = $"Progress: {tb.Value}%";
+                UpdateProgressLabelColor(lbl, tb.Value);
+            }
+            UpdateSubmitButtonState();
+        };
+        
+        _progressTrackBars[task.Id] = trackBar;
 
         // Notes textbox
         var notesBox = new TextBox
         {
-            Location = new Point(320, 25),
-            Size = new Size(panel.Width - 350, 50),
+            Location = new Point(470, 5),
+            Size = new Size(panel.Width - 500, 60),
             BackColor = Color.FromArgb(63, 63, 70),
             ForeColor = Color.White,
             PlaceholderText = "Add notes (optional)...",
@@ -250,10 +302,25 @@ public partial class VerificationModalForm : Form
 
         panel.Controls.Add(nameLabel);
         panel.Controls.Add(priorityLabel);
-        panel.Controls.Add(statusCombo);
+        panel.Controls.Add(progressLabel);
+        panel.Controls.Add(trackBar);
         panel.Controls.Add(notesBox);
 
         return panel;
+    }
+
+    private void UpdateProgressLabelColor(Label label, int value)
+    {
+        label.ForeColor = value switch
+        {
+            0 => Color.Gray,
+            < 25 => Color.OrangeRed,
+            < 50 => Color.Orange,
+            < 75 => Color.Yellow,
+            < 100 => Color.LightGreen,
+            100 => Color.FromArgb(0, 200, 83), // Bright green for complete
+            _ => Color.Gray
+        };
     }
 
     private Color GetPriorityColor(Priority priority)
@@ -270,25 +337,40 @@ public partial class VerificationModalForm : Form
 
     private void UpdateSubmitButtonState()
     {
-        // Dismissible iff every task has a reported status. "Not Started" means the
-        // task was left unreported. An empty roster is vacuously fully reported.
-        var allReported = _statusComboBoxes.Values.All(combo => combo.SelectedIndex > 0);
+        // Countdown must finish first
+        if (_countdownRemaining > 0)
+        {
+            _canDismiss = false;
+            _submitBtn.Enabled = false;
+            _submitBtn.BackColor = Color.Gray;
+            return;
+        }
+        
+        // Dismissible iff every task has some progress reported (> 0%).
+        // 0% means the task was left unreported.
+        // An empty roster is vacuously fully reported.
+        var allReported = _progressTrackBars.Values.All(trackBar => trackBar.Value > 0);
         _canDismiss = allReported;
         _submitBtn.Enabled = allReported;
         _submitBtn.BackColor = allReported ? Color.FromArgb(0, 122, 204) : Color.Gray;
     }
 
     /// <summary>
-    /// Records a status for one task and reevaluates whether the modal can be dismissed.
+    /// Records a progress percentage for one task and reevaluates whether the modal can be dismissed.
     /// </summary>
-    internal void ReportTaskStatus(int taskId, TaskProgressStatus status)
+    internal void ReportTaskProgress(int taskId, int progressPercent)
     {
-        if (!_statusComboBoxes.TryGetValue(taskId, out var combo))
+        if (!_progressTrackBars.TryGetValue(taskId, out var trackBar))
         {
             throw new ArgumentOutOfRangeException(nameof(taskId), taskId, "Task is not on the modal.");
         }
 
-        combo.SelectedIndex = (int)status;
+        trackBar.Value = Math.Clamp(progressPercent, 0, 100);
+        if (_progressLabels.TryGetValue(taskId, out var label))
+        {
+            label.Text = $"Progress: {trackBar.Value}%";
+            UpdateProgressLabelColor(label, trackBar.Value);
+        }
         UpdateSubmitButtonState();
     }
 
@@ -388,6 +470,8 @@ public partial class VerificationModalForm : Form
 
     protected override void Dispose(bool disposing)
     {
+        _countdownTimer?.Stop();
+        _countdownTimer?.Dispose();
         _allowClose = true;
         base.Dispose(disposing);
     }
@@ -403,9 +487,16 @@ public partial class VerificationModalForm : Form
 
         foreach (var task in _tasks)
         {
-            if (_statusComboBoxes.TryGetValue(task.Id, out var combo))
+            if (_progressTrackBars.TryGetValue(task.Id, out var trackBar))
             {
-                args.TaskStatuses[task.Id] = (TaskProgressStatus)combo.SelectedIndex;
+                args.TaskProgress[task.Id] = trackBar.Value;
+                // Map percentage to status for backwards compatibility
+                args.TaskStatuses[task.Id] = trackBar.Value switch
+                {
+                    0 => TaskProgressStatus.NotStarted,
+                    100 => TaskProgressStatus.Completed,
+                    _ => TaskProgressStatus.InProgress
+                };
             }
 
             if (_notesTextBoxes.TryGetValue(task.Id, out var textBox))
@@ -433,7 +524,54 @@ public partial class VerificationModalForm : Form
 
         IsFocused = true;
 
+        // Start countdown timer
+        StartCountdown();
+
         Log.Debug("Verification modal shown and set to topmost");
+    }
+
+    private void StartCountdown()
+    {
+        _countdownRemaining = CountdownSeconds;
+        UpdateCountdownDisplay();
+        
+        _countdownTimer = new System.Windows.Forms.Timer();
+        _countdownTimer.Interval = 1000; // 1 second
+        _countdownTimer.Tick += OnCountdownTick;
+        _countdownTimer.Start();
+        
+        Log.Debug("Countdown timer started: {Seconds} seconds", CountdownSeconds);
+    }
+
+    private void OnCountdownTick(object? sender, EventArgs e)
+    {
+        _countdownRemaining--;
+        UpdateCountdownDisplay();
+        
+        if (_countdownRemaining <= 0)
+        {
+            _countdownTimer?.Stop();
+            _countdownTimer?.Dispose();
+            _countdownTimer = null;
+            
+            // Enable submit button after countdown
+            UpdateSubmitButtonState();
+            Log.Debug("Countdown finished, submit button enabled");
+        }
+    }
+
+    private void UpdateCountdownDisplay()
+    {
+        if (_countdownRemaining > 0)
+        {
+            _countdownLabel.Text = $"Please wait {_countdownRemaining} second{(_countdownRemaining != 1 ? "s" : "")} before continuing...";
+            _countdownLabel.ForeColor = Color.Gray;
+        }
+        else
+        {
+            _countdownLabel.Text = "✓ You can now continue (report your task status below)";
+            _countdownLabel.ForeColor = Color.LightGreen;
+        }
     }
 
     protected override void OnDeactivate(EventArgs e)

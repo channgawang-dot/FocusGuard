@@ -126,11 +126,15 @@ public class StartupManager : IStartupManager
             var tasks = await _taskManager.GetTasksAsync();
             Log.Debug("Loaded {Count} tasks", tasks.Count());
 
-            // Step 4: Initialize timing engine
+            // Step 4: Reset progress on startup (new session)
+            Log.Debug("Resetting task progress for new session...");
+            await _taskManager.ResetDailyProgressAsync();
+
+            // Step 5: Initialize timing engine
             Log.Debug("Starting timing engine...");
             _timingEngine.Start();
 
-            // Step 5: Set up interruption handler
+            // Step 6: Set up interruption handler
             _timingEngine.InterruptionTriggered += OnInterruptionTriggered;
 
             Log.Information("FocusGuard initialization complete");
@@ -152,7 +156,48 @@ public class StartupManager : IStartupManager
     {
         Log.Information("Interruption triggered at {Time}", e.TriggeredAt);
         
-        var tasks = (await _taskManager.GetTasksAsync()).ToList();
-        await _overlayManager.ShowAsync(tasks);
+        try
+        {
+            var tasks = (await _taskManager.GetTasksAsync()).ToList();
+            
+            if (tasks.Count == 0)
+            {
+                Log.Warning("No tasks found for interruption - skipping modal");
+                return;
+            }
+            
+            // Subscribe to progress reports to save them
+            _overlayManager.ProgressReportCompleted -= OnProgressReportCompleted;
+            _overlayManager.ProgressReportCompleted += OnProgressReportCompleted;
+            
+            await _overlayManager.ShowAsync(tasks);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Error handling interruption");
+        }
+    }
+
+    private async void OnProgressReportCompleted(object? sender, ProgressReportEventArgs e)
+    {
+        Log.Information("Saving progress reports for {Count} tasks", e.TaskProgress.Count);
+        
+        try
+        {
+            foreach (var kvp in e.TaskProgress)
+            {
+                var taskId = kvp.Key;
+                var progressPercentage = kvp.Value;
+                var notes = e.TaskNotes.TryGetValue(taskId, out var n) ? n : null;
+                
+                await _taskManager.RecordProgressPercentageAsync(taskId, progressPercentage, notes);
+            }
+            
+            Log.Information("Progress reports saved successfully");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Error saving progress reports");
+        }
     }
 }

@@ -41,8 +41,8 @@ public class TaskManager : ITaskManager
             throw new ArgumentException("Task name cannot be empty", nameof(name));
 
         const string sql = @"
-            INSERT INTO tasks (name, description, priority, target_completion_time, current_status, created_at, updated_at)
-            VALUES (@Name, @Description, @Priority, @TargetCompletionTime, 0, @CreatedAt, @UpdatedAt);
+            INSERT INTO tasks (name, description, priority, target_completion_time, current_status, progress_percentage, created_at, updated_at)
+            VALUES (@Name, @Description, @Priority, @TargetCompletionTime, 0, 0, @CreatedAt, @UpdatedAt);
             SELECT last_insert_rowid();";
 
         var now = DateTime.UtcNow;
@@ -64,6 +64,7 @@ public class TaskManager : ITaskManager
             Priority = priority,
             TargetCompletionTime = targetCompletionTime,
             CurrentStatus = TaskProgressStatus.NotStarted,
+            ProgressPercentage = 0,
             CreatedAt = now,
             UpdatedAt = now
         };
@@ -78,12 +79,13 @@ public class TaskManager : ITaskManager
         const string sql = @"
             UPDATE tasks 
             SET name = @Name, description = @Description, priority = @Priority, 
-                target_completion_time = @TargetCompletionTime, updated_at = @UpdatedAt
+                target_completion_time = @TargetCompletionTime, progress_percentage = @ProgressPercentage,
+                updated_at = @UpdatedAt
             WHERE id = @Id";
 
         task.UpdatedAt = DateTime.UtcNow;
         await _persistence.ExecuteAsync(sql, task);
-        Log.Information("Updated task {Id}: {Name}", task.Id, task.Name);
+        Log.Information("Updated task {Id}: {Name} (Progress: {Progress}%)", task.Id, task.Name, task.ProgressPercentage);
         TaskUpdated?.Invoke(this, new TaskEventArgs { Task = task });
     }
 
@@ -124,6 +126,49 @@ public class TaskManager : ITaskManager
         ProgressRecorded?.Invoke(this, new ProgressEventArgs { Record = record });
     }
 
+    /// <summary>
+    /// Records progress percentage for a task
+    /// </summary>
+    public async Task RecordProgressPercentageAsync(int taskId, int progressPercentage, string? notes = null)
+    {
+        progressPercentage = Math.Clamp(progressPercentage, 0, 100);
+        
+        var status = progressPercentage switch
+        {
+            0 => TaskProgressStatus.NotStarted,
+            100 => TaskProgressStatus.Completed,
+            _ => TaskProgressStatus.InProgress
+        };
+
+        const string sql = @"
+            INSERT INTO progress_records (task_id, status, progress_percentage, notes, recorded_at)
+            VALUES (@TaskId, @Status, @ProgressPercentage, @Notes, @RecordedAt);
+
+            UPDATE tasks SET current_status = @Status, progress_percentage = @ProgressPercentage, updated_at = @UpdatedAt WHERE id = @TaskId;";
+
+        var now = DateTime.UtcNow;
+        await _persistence.ExecuteAsync(sql, new
+        {
+            TaskId = taskId,
+            Status = (int)status,
+            ProgressPercentage = progressPercentage,
+            Notes = notes ?? string.Empty,
+            RecordedAt = now,
+            UpdatedAt = now
+        });
+
+        var record = new ProgressRecord
+        {
+            TaskId = taskId,
+            Status = status,
+            Notes = notes ?? string.Empty,
+            RecordedAt = now
+        };
+
+        Log.Information("Recorded progress for task {TaskId}: {Progress}% ({Status})", taskId, progressPercentage, status);
+        ProgressRecorded?.Invoke(this, new ProgressEventArgs { Record = record });
+    }
+
     public async Task<IEnumerable<ProgressRecord>> GetProgressHistoryAsync(int taskId)
     {
         const string sql = "SELECT * FROM progress_records WHERE task_id = @TaskId ORDER BY recorded_at DESC";
@@ -133,7 +178,7 @@ public class TaskManager : ITaskManager
     public async Task ResetDailyProgressAsync()
     {
         const string sql = @"
-            UPDATE tasks SET current_status = 0, updated_at = @UpdatedAt WHERE current_status != 0";
+            UPDATE tasks SET current_status = 0, progress_percentage = 0, updated_at = @UpdatedAt";
 
         await _persistence.ExecuteAsync(sql, new { UpdatedAt = DateTime.UtcNow });
         Log.Information("Reset daily progress for all tasks");

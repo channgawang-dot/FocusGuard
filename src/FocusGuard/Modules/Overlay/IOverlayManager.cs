@@ -1,5 +1,7 @@
 using FocusGuard.Models;
 
+using FocusGuard.Models;
+
 namespace FocusGuard.Modules.Overlay;
 
 /// <summary>
@@ -31,6 +33,7 @@ public interface IOverlayManager
 public class ProgressReportEventArgs : EventArgs
 {
     public Dictionary<int, TaskProgressStatus> TaskStatuses { get; set; } = new();
+    public Dictionary<int, int> TaskProgress { get; set; } = new(); // 0-100 percentage
     public Dictionary<int, string> TaskNotes { get; set; } = new();
     public DateTime CompletedAt { get; set; }
 }

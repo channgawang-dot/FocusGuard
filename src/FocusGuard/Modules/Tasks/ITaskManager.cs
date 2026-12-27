@@ -38,12 +38,17 @@ public interface ITaskManager
     Task RecordProgressAsync(int taskId, TaskProgressStatus status, string? notes = null);
 
     /// <summary>
+    /// Records progress percentage for a task (0-100)
+    /// </summary>
+    Task RecordProgressPercentageAsync(int taskId, int progressPercentage, string? notes = null);
+
+    /// <summary>
     /// Gets progress history for a task
     /// </summary>
     Task<IEnumerable<ProgressRecord>> GetProgressHistoryAsync(int taskId);
 
     /// <summary>
-    /// Resets progress for all tasks (called at midnight)
+    /// Resets progress for all tasks (called at startup)
     /// </summary>
     Task ResetDailyProgressAsync();
 

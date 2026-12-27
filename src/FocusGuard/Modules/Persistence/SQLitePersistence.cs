@@ -69,6 +69,7 @@ public class SQLitePersistence : IDataPersistence, IDisposable
                 priority INTEGER NOT NULL DEFAULT 1,
                 target_completion_time DATETIME,
                 current_status INTEGER NOT NULL DEFAULT 0,
+                progress_percentage INTEGER NOT NULL DEFAULT 0,
                 created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
@@ -77,6 +78,7 @@ public class SQLitePersistence : IDataPersistence, IDisposable
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 task_id INTEGER NOT NULL,
                 status INTEGER NOT NULL,
+                progress_percentage INTEGER NOT NULL DEFAULT 0,
                 notes TEXT,
                 recorded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE
@@ -93,7 +95,36 @@ public class SQLitePersistence : IDataPersistence, IDisposable
         ";
 
         await connection.ExecuteAsync(createTablesSql);
+        
+        // Migration: Add progress_percentage column if it doesn't exist
+        await MigrateAddProgressPercentageAsync(connection);
+        
         Log.Information("Database schema initialized");
+    }
+
+    private async Task MigrateAddProgressPercentageAsync(SQLiteConnection connection)
+    {
+        // Check if progress_percentage column exists in tasks table
+        var columns = await connection.QueryAsync<string>(
+            "SELECT name FROM pragma_table_info('tasks')");
+        
+        if (!columns.Any(c => c == "progress_percentage"))
+        {
+            Log.Information("Migrating database: adding progress_percentage column to tasks");
+            await connection.ExecuteAsync(
+                "ALTER TABLE tasks ADD COLUMN progress_percentage INTEGER NOT NULL DEFAULT 0");
+        }
+        
+        // Check if progress_percentage column exists in progress_records table
+        var progressColumns = await connection.QueryAsync<string>(
+            "SELECT name FROM pragma_table_info('progress_records')");
+        
+        if (!progressColumns.Any(c => c == "progress_percentage"))
+        {
+            Log.Information("Migrating database: adding progress_percentage column to progress_records");
+            await connection.ExecuteAsync(
+                "ALTER TABLE progress_records ADD COLUMN progress_percentage INTEGER NOT NULL DEFAULT 0");
+        }
     }
 
     public async Task<IEnumerable<T>> QueryAsync<T>(string sql, object? param = null)

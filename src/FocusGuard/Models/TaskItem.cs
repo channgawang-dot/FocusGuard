@@ -13,4 +13,9 @@ public class TaskItem
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     public TaskProgressStatus CurrentStatus { get; set; } = TaskProgressStatus.NotStarted;
+    
+    /// <summary>
+    /// Progress percentage (0-100). Reset to 0 on application startup.
+    /// </summary>
+    public int ProgressPercentage { get; set; } = 0;
 }
