@@ -18,6 +18,8 @@ public partial class MainForm : Form
     private readonly TabControl _tabControl;
     private readonly ListView _taskListView;
     private readonly ComboBox _intervalComboBox;
+    private readonly NumericUpDown _customIntervalInput;
+    private readonly CheckBox _useCustomIntervalCheckBox;
     private readonly CheckBox _soundCheckBox;
     private readonly CheckBox _startupCheckBox;
     private readonly Button _saveSettingsButton;
@@ -134,12 +136,47 @@ public partial class MainForm : Form
             ForeColor = SystemColors.GrayText
         };
 
+        // Custom interval section
+        _useCustomIntervalCheckBox = new CheckBox
+        {
+            Text = "Use custom time:",
+            Left = 0,
+            Top = 75,
+            Width = 130
+        };
+
+        _customIntervalInput = new NumericUpDown
+        {
+            Left = 140,
+            Top = 72,
+            Width = 70,
+            Minimum = 1,
+            Maximum = 1440, // Max 24 hours in minutes
+            Value = 30,
+            Enabled = false
+        };
+
+        var customIntervalLabel = new Label
+        {
+            Text = "minutes",
+            Left = 220,
+            Top = 75,
+            Width = 60,
+            ForeColor = SystemColors.GrayText
+        };
+
+        _useCustomIntervalCheckBox.CheckedChanged += (s, e) =>
+        {
+            _customIntervalInput.Enabled = _useCustomIntervalCheckBox.Checked;
+            _intervalComboBox.Enabled = !_useCustomIntervalCheckBox.Checked;
+        };
+
         // Sound setting
         _soundCheckBox = new CheckBox
         {
             Text = "Play sound on interruption",
             Left = 0,
-            Top = 80,
+            Top = 110,
             Width = 200
         };
 
@@ -148,7 +185,7 @@ public partial class MainForm : Form
         {
             Text = "Start FocusGuard when Windows starts",
             Left = 0,
-            Top = 110,
+            Top = 140,
             Width = 250
         };
 
@@ -157,7 +194,7 @@ public partial class MainForm : Form
         {
             Text = "Save Settings",
             Left = 0,
-            Top = 160,
+            Top = 180,
             Width = 100
         };
         _saveSettingsButton.Click += SaveSettingsButton_Click;
@@ -167,7 +204,7 @@ public partial class MainForm : Form
         {
             Text = "Test Interruption",
             Left = 120,
-            Top = 160,
+            Top = 180,
             Width = 120,
             BackColor = Color.FromArgb(0, 122, 204),
             ForeColor = Color.White,
@@ -180,7 +217,7 @@ public partial class MainForm : Form
         {
             Text = "Trigger an immediate test interruption",
             Left = 0,
-            Top = 190,
+            Top = 210,
             Width = 300,
             ForeColor = SystemColors.GrayText
         };
@@ -190,7 +227,7 @@ public partial class MainForm : Form
         {
             Text = "Exit Application",
             Left = 0,
-            Top = 230,
+            Top = 250,
             Width = 120,
             BackColor = Color.FromArgb(192, 0, 0),
             ForeColor = Color.White,
@@ -213,6 +250,7 @@ public partial class MainForm : Form
 
         settingsPanel.Controls.AddRange(new Control[] {
             intervalLabel, _intervalComboBox, intervalHint,
+            _useCustomIntervalCheckBox, _customIntervalInput, customIntervalLabel,
             _soundCheckBox, _startupCheckBox, _saveSettingsButton,
             _testInterruptionButton, testHint, exitButton
         });
@@ -286,8 +324,11 @@ public partial class MainForm : Form
     {
         var config = _configurationManager.Current;
         
-        // Set interval combo box
-        var intervalText = config.IntervalSeconds switch
+        // Set interval combo box or custom interval
+        var intervalSeconds = config.IntervalSeconds;
+        
+        // Check if it matches a preset
+        var presetText = intervalSeconds switch
         {
             60 => "1 minute (testing)",
             300 => "5 minutes",
@@ -295,9 +336,20 @@ public partial class MainForm : Form
             1800 => "30 minutes (default)",
             3600 => "1 hour",
             7200 => "2 hours",
-            _ => "30 minutes (default)"
+            _ => null
         };
-        _intervalComboBox.SelectedItem = intervalText;
+        
+        if (presetText != null)
+        {
+            _intervalComboBox.SelectedItem = presetText;
+            _useCustomIntervalCheckBox.Checked = false;
+        }
+        else
+        {
+            // Custom interval
+            _useCustomIntervalCheckBox.Checked = true;
+            _customIntervalInput.Value = intervalSeconds / 60;
+        }
         
         _soundCheckBox.Checked = config.SoundEnabled;
         _startupCheckBox.Checked = config.StartWithWindows;
@@ -307,16 +359,27 @@ public partial class MainForm : Form
     {
         try
         {
-            var intervalSeconds = _intervalComboBox.SelectedItem?.ToString() switch
+            int intervalSeconds;
+            
+            if (_useCustomIntervalCheckBox.Checked)
             {
-                "1 minute (testing)" => 60,
-                "5 minutes" => 300,
-                "15 minutes" => 900,
-                "30 minutes (default)" => 1800,
-                "1 hour" => 3600,
-                "2 hours" => 7200,
-                _ => 1800
-            };
+                // Use custom interval in minutes
+                intervalSeconds = (int)_customIntervalInput.Value * 60;
+            }
+            else
+            {
+                // Use preset interval
+                intervalSeconds = _intervalComboBox.SelectedItem?.ToString() switch
+                {
+                    "1 minute (testing)" => 60,
+                    "5 minutes" => 300,
+                    "15 minutes" => 900,
+                    "30 minutes (default)" => 1800,
+                    "1 hour" => 3600,
+                    "2 hours" => 7200,
+                    _ => 1800
+                };
+            }
 
             var config = new AppConfiguration
             {
@@ -327,7 +390,7 @@ public partial class MainForm : Form
 
             await _configurationManager.SaveAsync(config);
             
-            MessageBox.Show("Settings saved successfully!", "FocusGuard", 
+            MessageBox.Show($"Settings saved successfully!\n\nInterruption interval: {intervalSeconds / 60} minutes", "FocusGuard", 
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)
