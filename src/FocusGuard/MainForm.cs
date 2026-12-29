@@ -68,6 +68,7 @@ public partial class MainForm : Form
         _taskListView.Columns.Add("ID", 40);
         _taskListView.Columns.Add("Task Name", 200);
         _taskListView.Columns.Add("Priority", 80);
+        _taskListView.Columns.Add("Progress", 80);
         _taskListView.Columns.Add("Status", 100);
         _taskListView.Columns.Add("Target Time", 120);
         _taskListView.DoubleClick += TaskListView_DoubleClick;
@@ -307,6 +308,7 @@ public partial class MainForm : Form
                 var item = new ListViewItem(task.Id.ToString());
                 item.SubItems.Add(task.Name);
                 item.SubItems.Add(task.Priority.ToString());
+                item.SubItems.Add($"{task.ProgressPercentage}%");
                 item.SubItems.Add(task.CurrentStatus.ToString());
                 item.SubItems.Add(task.TargetCompletionTime?.ToString("g") ?? "None");
                 item.Tag = task;
