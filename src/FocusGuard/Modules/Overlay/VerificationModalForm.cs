@@ -248,25 +248,26 @@ public partial class VerificationModalForm : Form
             AutoSize = true
         };
 
-        // Progress label
+        // Progress label - initialize with saved progress
         var progressLabel = new Label
         {
-            Text = "Progress: 0%",
+            Text = $"Progress: {task.ProgressPercentage}%",
             Font = new Font("Segoe UI", 10, FontStyle.Bold),
             ForeColor = Color.LightGreen,
             Location = new Point(150, 5),
             AutoSize = true
         };
+        UpdateProgressLabelColor(progressLabel, task.ProgressPercentage);
         _progressLabels[task.Id] = progressLabel;
 
-        // Progress trackbar (slider)
+        // Progress trackbar (slider) - initialize with saved progress
         var trackBar = new TrackBar
         {
             Location = new Point(150, 28),
             Size = new Size(300, 45),
             Minimum = 0,
             Maximum = 100,
-            Value = 0,
+            Value = task.ProgressPercentage,
             TickFrequency = 10,
             SmallChange = 5,
             LargeChange = 10,

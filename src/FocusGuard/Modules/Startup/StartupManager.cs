@@ -121,14 +121,10 @@ public class StartupManager : IStartupManager
                 _timingEngine.IntervalSeconds = configuration.IntervalSeconds;
             }
 
-            // Step 3: Load tasks
-            Log.Debug("Loading tasks...");
+            // Step 4: Load tasks (progress now persists across sessions - no reset)
+            Log.Debug("Loading tasks with saved progress...");
             var tasks = await _taskManager.GetTasksAsync();
             Log.Debug("Loaded {Count} tasks", tasks.Count());
-
-            // Step 4: Reset progress on startup (new session)
-            Log.Debug("Resetting task progress for new session...");
-            await _taskManager.ResetDailyProgressAsync();
 
             // Step 5: Initialize timing engine
             Log.Debug("Starting timing engine...");
